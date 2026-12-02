@@ -259,6 +259,71 @@ class Post(models.Model):
     )
 
     # ==========================================================
+    # ADVANCED BLOCK EDITOR - NEW FIELDS
+    # Existing CKEditor fields will remain unchanged
+    # ==========================================================
+
+    short_description_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    minimum_age_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    maximum_age_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    age_relaxation_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    post_details_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    vacancy_details_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    eligibility_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    selection_process_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    syllabus_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    answer_key_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    how_to_apply_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    additional_content_blocks = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    # ==========================================================
     # Automation
     # ==========================================================
 

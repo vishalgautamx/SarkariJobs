@@ -24,46 +24,121 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 {% endif %}
 {% endblock %}
 
-
 {% block content %}
+
+<style>
+/* Responsive tables and rich content inside job-post sections */
+
+.post-page .rich-field-content,
+.post-page .job-content,
+.post-page .post-intro {
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.post-page .rich-field-content,
+.post-page .job-content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.post-page .rich-field-content table,
+.post-page .job-content table,
+.post-page .post-intro table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 18px 0;
+    background: #fff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.post-page .rich-field-content th,
+.post-page .rich-field-content td,
+.post-page .job-content th,
+.post-page .job-content td,
+.post-page .post-intro th,
+.post-page .post-intro td {
+    border: 1px solid #d8dee8;
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.post-page .rich-field-content thead th,
+.post-page .job-content thead th,
+.post-page .post-intro thead th,
+.post-page .rich-field-content th,
+.post-page .job-content th,
+.post-page .post-intro th {
+    background: #eef2f7;
+    color: #202938;
+    font-weight: 700;
+}
+
+.post-page .rich-field-content tbody tr:nth-child(even),
+.post-page .job-content tbody tr:nth-child(even),
+.post-page .post-intro tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.post-page .rich-field-content img,
+.post-page .job-content img,
+.post-page .post-intro img {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-page .rich-field-content p,
+.post-page .job-content p,
+.post-page .post-intro p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .post-page .rich-field-content table,
+    .post-page .job-content table,
+    .post-page .post-intro table {
+        font-size: 14px;
+    }
+
+    .post-page .rich-field-content th,
+    .post-page .rich-field-content td,
+    .post-page .job-content th,
+    .post-page .job-content td,
+    .post-page .post-intro th,
+    .post-page .post-intro td {
+        padding: 9px 10px;
+    }
+}
+</style>
 
 <div class="post-page">
 
-    <!-- =====================================================
-         BREADCRUMB
-    ====================================================== -->
+    <!-- BREADCRUMB -->
 
     <nav aria-label="breadcrumb" class="post-breadcrumb">
-
         <ol class="breadcrumb">
 
             <li class="breadcrumb-item">
-                <a href="{% url 'home' %}">
-                    Home
-                </a>
+                <a href="{% url 'home' %}">Home</a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="{% url 'latest_jobs' %}">
-                    Sarkari Jobs
-                </a>
+                <a href="{% url 'latest_jobs' %}">Sarkari Jobs</a>
             </li>
 
-            <li class="breadcrumb-item active"
-                aria-current="page">
-
+            <li class="breadcrumb-item active" aria-current="page">
                 {{ post.title }}
-
             </li>
 
         </ol>
-
     </nav>
 
-
-    <!-- =====================================================
-         BREADCRUMB SCHEMA
-    ====================================================== -->
+    <!-- BREADCRUMB SCHEMA -->
 
     <script type="application/ld+json">
     {
@@ -91,74 +166,47 @@ Latest information about {{ post.title }}, including important dates, eligibilit
     }
     </script>
 
-
-    <!-- =====================================================
-         JOB HEADER
-    ====================================================== -->
+    <!-- JOB HEADER -->
 
     <div class="post-header">
 
-        <h1>
-            {{ post.title }}
-        </h1>
-
+        <h1>{{ post.title }}</h1>
 
         {% if post.featured_image %}
-
         <div class="post-featured-image">
-
             <img
                 src="{{ post.featured_image.url }}"
                 alt="{{ post.title }}"
                 loading="eager"
             >
-
         </div>
-
         {% endif %}
 
-
         <p class="post-meta">
-
             Published Date:
-
             <time datetime="{{ post.created_at|date:'c' }}">
                 {{ post.created_at|date:"d/m/Y" }}
             </time>
 
             {% if post.updated_at %}
-
             | Updated:
-
             <time datetime="{{ post.updated_at|date:'c' }}">
                 {{ post.updated_at|date:"d/m/Y" }}
             </time>
-
             {% endif %}
-
         </p>
 
     </div>
 
-
-    <!-- =====================================================
-         SHORT DESCRIPTION
-    ====================================================== -->
+    <!-- SHORT DESCRIPTION -->
 
     {% if post.short_description %}
-
     <div class="post-intro">
-
         {{ post.short_description|safe }}
-
     </div>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         IMPORTANT DATES
-    ====================================================== -->
+    <!-- IMPORTANT DATES -->
 
     {% if post.application_start or post.application_last_date or post.correction_date or post.admit_card_date or post.exam_date or post.result_date %}
 
@@ -168,149 +216,75 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 
         <div class="job-table">
 
-
             {% if post.application_start %}
-
             <div class="job-row">
-
-                <div>
-                    Application Start Date
-                </div>
-
-                <div>
-                    {{ post.application_start }}
-                </div>
-
+                <div>Application Start Date</div>
+                <div>{{ post.application_start }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.application_last_date %}
-
             <div class="job-row">
-
-                <div>
-                    Last Date to Apply
-                </div>
-
-                <div>
-                    {{ post.application_last_date }}
-                </div>
-
+                <div>Last Date to Apply</div>
+                <div>{{ post.application_last_date }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.correction_date %}
-
             <div class="job-row">
-
-                <div>
-                    Correction Date
-                </div>
-
-                <div>
-                    {{ post.correction_date }}
-                </div>
-
+                <div>Correction Date</div>
+                <div>{{ post.correction_date }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.admit_card_date %}
-
             <div class="job-row">
-
-                <div>
-                    Admit Card Date
-                </div>
-
-                <div>
-                    {{ post.admit_card_date }}
-                </div>
-
+                <div>Admit Card Date</div>
+                <div>{{ post.admit_card_date }}</div>
             </div>
-
             {% endif %}
 
-
             {% if post.exam_date %}
-
             <div class="job-row">
-
+                <div>Exam Date</div>
                 <div>
-                    Exam Date
-                </div>
-
-                <div>
-
                     {{ post.exam_date }}
 
                     {% if post.exam_date_link %}
-
                     <a href="{{ post.exam_date_link }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="date-link">
-
                         View Exam Details
-
                     </a>
-
                     {% endif %}
-
                 </div>
-
             </div>
-
             {% endif %}
 
-
             {% if post.result_date %}
-
             <div class="job-row">
-
+                <div>Result Date</div>
                 <div>
-                    Result Date
-                </div>
-
-                <div>
-
                     {{ post.result_date }}
 
                     {% if post.result_link %}
-
                     <a href="{{ post.result_link }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        class="date-link">
-
                         Check Result
-
                     </a>
-
                     {% endif %}
-
                 </div>
-
             </div>
-
             {% endif %}
 
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         APPLICATION FEE
-    ====================================================== -->
+    <!-- APPLICATION FEE -->
 
     {% if post.general_fee or post.ews_fee or post.obc_fee or post.sc_st_fee or post.female_fee or post.payment_mode %}
 
@@ -320,150 +294,67 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 
         <div class="job-table">
 
-
             {% if post.general_fee %}
-
             <div class="job-row">
-
-                <div>
-                    General Fee
-                </div>
-
-                <div>
-                    {{ post.general_fee }}
-                </div>
-
+                <div>General Fee</div>
+                <div>{{ post.general_fee }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.ews_fee %}
-
             <div class="job-row">
-
-                <div>
-                    EWS Fee
-                </div>
-
-                <div>
-                    {{ post.ews_fee }}
-                </div>
-
+                <div>EWS Fee</div>
+                <div>{{ post.ews_fee }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.obc_fee %}
-
             <div class="job-row">
-
-                <div>
-                    OBC Fee
-                </div>
-
-                <div>
-                    {{ post.obc_fee }}
-                </div>
-
+                <div>OBC Fee</div>
+                <div>{{ post.obc_fee }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.sc_st_fee %}
-
             <div class="job-row">
-
-                <div>
-                    SC / ST Fee
-                </div>
-
-                <div>
-                    SC / ST Fee
-                </div>
-
+                <div>SC / ST Fee</div>
+                <div>{{ post.sc_st_fee }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.female_fee %}
-
             <div class="job-row">
-
-                <div>
-                    Female Fee
-                </div>
-
-                <div>
-                    {{ post.female_fee }}
-                </div>
-
+                <div>Female Fee</div>
+                <div>{{ post.female_fee }}</div>
             </div>
-
             {% endif %}
-
 
             {% if post.payment_mode %}
-
             <div class="job-row">
-
-                <div>
-                    Payment Mode
-                </div>
-
-                <div>
-                    {{ post.payment_mode }}
-                </div>
-
+                <div>Payment Mode</div>
+                <div>{{ post.payment_mode }}</div>
             </div>
-
             {% endif %}
 
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         EXAM INFORMATION
-    ====================================================== -->
+    <!-- EXAM INFORMATION -->
 
     {% if post.exam_mode %}
-
     <section class="job-section">
-
         <h2>Exam Information</h2>
-
         <div class="job-table">
-
             <div class="job-row">
-
-                <div>
-                    Exam Mode
-                </div>
-
-                <div>
-                    {{ post.exam_mode }}
-                </div>
-
+                <div>Exam Mode</div>
+                <div>{{ post.exam_mode }}</div>
             </div>
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         AGE LIMIT
-    ====================================================== -->
+    <!-- AGE LIMIT -->
 
     {% if post.minimum_age or post.maximum_age or post.age_relaxation %}
 
@@ -473,181 +364,99 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 
         <div class="job-table">
 
-
             {% if post.minimum_age %}
-
             <div class="job-row">
-
-                <div>
-                    Minimum Age
-                </div>
-
+                <div>Minimum Age</div>
                 <div class="rich-field-content">
-
                     {{ post.minimum_age|safe }}
-
                 </div>
-
             </div>
-
             {% endif %}
-
 
             {% if post.maximum_age %}
-
             <div class="job-row">
-
-                <div>
-                    Maximum Age
-                </div>
-
+                <div>Maximum Age</div>
                 <div class="rich-field-content">
-
                     {{ post.maximum_age|safe }}
-
                 </div>
-
             </div>
-
             {% endif %}
-
 
             {% if post.age_relaxation %}
-
             <div class="job-row">
-
-                <div>
-                    Age Relaxation
-                </div>
-
+                <div>Age Relaxation</div>
                 <div class="rich-field-content">
-
                     {{ post.age_relaxation|safe }}
-
                 </div>
-
             </div>
-
             {% endif %}
 
-
         </div>
-
     </section>
-
     {% endif %}
-
-
-    <!-- =====================================================
-         POST DETAILS
-    ====================================================== -->
+        <!-- POST DETAILS -->
 
     {% if post.post_details %}
-
     <section class="job-section">
-
         <h2>Post Details</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.post_details|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         VACANCY DETAILS
-    ====================================================== -->
+    <!-- VACANCY DETAILS -->
 
     {% if post.vacancy_details %}
-
     <section class="job-section">
-
         <h2>Vacancy Details</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.vacancy_details|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         ELIGIBILITY
-    ====================================================== -->
+    <!-- ELIGIBILITY -->
 
     {% if post.eligibility %}
-
     <section class="job-section">
-
         <h2>Eligibility</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.eligibility|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         SELECTION PROCESS
-    ====================================================== -->
+    <!-- SELECTION PROCESS -->
 
     {% if post.selection_process %}
-
     <section class="job-section">
-
         <h2>Selection Process</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.selection_process|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         SYLLABUS + SYLLABUS LINK
-    ====================================================== -->
+    <!-- SYLLABUS + SYLLABUS LINK -->
 
     {% if post.syllabus or post.syllabus_link %}
-
     <section class="job-section">
 
         <h2>Syllabus</h2>
 
-
         {% if post.syllabus %}
-
         <div class="job-content rich-field-content">
-
             {{ post.syllabus|safe }}
-
         </div>
-
         {% endif %}
 
-
         {% if post.syllabus_link %}
-
         <div class="important-links">
-
             <a href="{{ post.syllabus_link }}"
                target="_blank"
                rel="noopener noreferrer"
@@ -657,43 +466,27 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 Download Syllabus
 
             </a>
-
         </div>
-
         {% endif %}
 
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         ANSWER KEY + ANSWER KEY LINK
-    ====================================================== -->
+    <!-- ANSWER KEY + ANSWER KEY LINK -->
 
     {% if post.answer_key or post.answer_key_link %}
-
     <section class="job-section">
 
         <h2>Answer Key</h2>
 
-
         {% if post.answer_key %}
-
         <div class="job-content rich-field-content">
-
             {{ post.answer_key|safe }}
-
         </div>
-
         {% endif %}
 
-
         {% if post.answer_key_link %}
-
         <div class="important-links">
-
             <a href="{{ post.answer_key_link }}"
                target="_blank"
                rel="noopener noreferrer"
@@ -703,62 +496,37 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 Download Answer Key
 
             </a>
-
         </div>
-
         {% endif %}
 
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         HOW TO APPLY
-    ====================================================== -->
+    <!-- HOW TO APPLY -->
 
     {% if post.how_to_apply %}
-
     <section class="job-section">
-
         <h2>How To Apply</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.how_to_apply|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         ADDITIONAL CONTENT
-    ====================================================== -->
+    <!-- ADDITIONAL CONTENT -->
 
     {% if post.content %}
-
     <section class="job-section">
-
         <h2>About {{ post.title }}</h2>
 
         <div class="job-content rich-field-content">
-
             {{ post.content|safe }}
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         IMPORTANT LINKS
-    ====================================================== -->
+    <!-- IMPORTANT LINKS -->
 
     {% if post.apply_link or post.notification_link or post.official_website %}
 
@@ -768,9 +536,7 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 
         <div class="important-links">
 
-
             {% if post.apply_link %}
-
             <a href="{{ post.apply_link }}"
                target="_blank"
                rel="noopener noreferrer"
@@ -780,12 +546,9 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 Apply Online
 
             </a>
-
             {% endif %}
 
-
             {% if post.notification_link %}
-
             <a href="{{ post.notification_link }}"
                target="_blank"
                rel="noopener noreferrer"
@@ -795,12 +558,9 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 Download Notification
 
             </a>
-
             {% endif %}
 
-
             {% if post.official_website %}
-
             <a href="{{ post.official_website }}"
                target="_blank"
                rel="noopener noreferrer"
@@ -810,23 +570,15 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 Official Website
 
             </a>
-
             {% endif %}
 
-
         </div>
-
     </section>
-
     {% endif %}
 
-
-    <!-- =====================================================
-         SOURCE
-    ====================================================== -->
+    <!-- SOURCE -->
 
     {% if post.source_name or post.source_url %}
-
     <section class="job-section source-section">
 
         <h2>Source</h2>
@@ -834,51 +586,31 @@ Latest information about {{ post.title }}, including important dates, eligibilit
         <div class="job-content">
 
             {% if post.source_name %}
-
-            <strong>
-                {{ post.source_name }}
-            </strong>
-
+            <strong>{{ post.source_name }}</strong>
             {% endif %}
 
-
             {% if post.source_url %}
-
             <a href="{{ post.source_url }}"
                target="_blank"
                rel="noopener noreferrer">
-
                 Official Source
-
             </a>
-
             {% endif %}
 
         </div>
-
     </section>
-
     {% endif %}
 
-
 </div>
-
-
-<!-- =====================================================
-     FAQ
-====================================================== -->
+<!-- FAQ SECTION -->
 
 <section class="post-faq-section"
          aria-labelledby="post-faq-heading">
 
     <div class="post-faq-header">
-
         <span>FAQ</span>
-
         <strong>– {{ post.title }}</strong>
-
     </div>
-
 
     <div class="post-faq-list">
 
@@ -895,24 +627,15 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                     aria-controls="post-faq-answer-{{ faq.id }}"
                 >
 
-                    <span class="post-faq-icon">
-                        ?
-                    </span>
+                    <span class="post-faq-icon">?</span>
 
                     <span class="post-faq-question-text">
-
                         {{ faq.question }}
-
                     </span>
 
-                    <span class="post-faq-arrow">
-
-                        +
-
-                    </span>
+                    <span class="post-faq-arrow">+</span>
 
                 </button>
-
 
                 <div
                     id="post-faq-answer-{{ faq.id }}"
@@ -921,9 +644,7 @@ Latest information about {{ post.title }}, including important dates, eligibilit
                 >
 
                     <div class="rich-field-content">
-
                         {{ faq.answer|safe }}
-
                     </div>
 
                 </div>
@@ -935,9 +656,7 @@ Latest information about {{ post.title }}, including important dates, eligibilit
         {% empty %}
 
             <div class="post-faq-empty">
-
                 No FAQ Available
-
             </div>
 
         {% endfor %}
@@ -947,36 +666,34 @@ Latest information about {{ post.title }}, including important dates, eligibilit
 </section>
 
 
-<!-- =====================================================
-     FAQ JAVASCRIPT
-====================================================== -->
+<!-- FAQ JAVASCRIPT -->
 
 <script>
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    const faqButtons =
-        document.querySelectorAll(".post-faq-question");
-
+    const faqButtons = document.querySelectorAll(
+        ".post-faq-question"
+    );
 
     faqButtons.forEach(function (button) {
 
         button.addEventListener("click", function () {
 
-            const faqItem =
-                button.closest(".post-faq-item");
+            const faqItem = button.closest(".post-faq-item");
 
-            const answer =
-                faqItem.querySelector(".post-faq-answer");
+            const answer = faqItem.querySelector(
+                ".post-faq-answer"
+            );
 
-            const arrow =
-                faqItem.querySelector(".post-faq-arrow");
+            const arrow = faqItem.querySelector(
+                ".post-faq-arrow"
+            );
 
             const isOpen =
                 button.getAttribute("aria-expanded") === "true";
 
 
-            /* Close all FAQs */
+            // Close all FAQs
 
             faqButtons.forEach(function (otherButton) {
 
@@ -988,7 +705,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const otherArrow =
                     otherItem.querySelector(".post-faq-arrow");
-
 
                 otherButton.setAttribute(
                     "aria-expanded",
@@ -1004,7 +720,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
 
-            /* Open clicked FAQ */
+            // Open clicked FAQ
 
             if (!isOpen) {
 
@@ -1026,13 +742,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
-
 </script>
 
 
-<!-- =====================================================
-     RELATED JOBS
-====================================================== -->
+<!-- RELATED JOBS -->
 
 {% if related_posts %}
 
@@ -1042,9 +755,7 @@ document.addEventListener("DOMContentLoaded", function () {
         Related Jobs
     </h2>
 
-
     <div class="related-jobs-list">
-
 
         {% for related in related_posts %}
 
@@ -1057,36 +768,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     {{ related.title }}
                 </h3>
 
-
                 {% if related.short_description %}
-
                 <p>
-
                     {{ related.short_description|striptags|truncatewords:20 }}
-
                 </p>
-
                 {% endif %}
 
             </div>
 
-
             <span class="related-job-arrow">
-
                 <i class="fas fa-chevron-right"></i>
-
             </span>
 
         </a>
 
         {% endfor %}
 
-
     </div>
 
 </section>
 
 {% endif %}
-
 
 {% endblock %}
