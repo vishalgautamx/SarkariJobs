@@ -4227,3 +4227,244 @@ body > * {
     }
 
 }
+
+/* ==========================================
+   SARKARIJOBS - COMPLETE MOBILE RESPONSIVE FIX
+   Based on post.html
+========================================== */
+
+/* Prevent page-level horizontal overflow */
+.post-page,
+.post-faq-section,
+.related-jobs-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.post-page *,
+.post-faq-section *,
+.related-jobs-section * {
+    box-sizing: border-box;
+}
+
+/* Main content sections */
+.post-page .job-section,
+.post-page .post-header,
+.post-page .post-intro,
+.post-page .job-content,
+.post-page .rich-field-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Intro and rich content overflow */
+.post-page .post-intro,
+.post-page .job-content,
+.post-page .rich-field-content {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive tables - scroll inside content only */
+.post-page .post-intro table,
+.post-page .job-content table,
+.post-page .rich-field-content table {
+    width: 100%;
+    min-width: 520px;
+    max-width: none;
+    border-collapse: collapse;
+}
+
+/* Table cells */
+.post-page table th,
+.post-page table td {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Job information rows */
+.post-page .job-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.post-page .job-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.post-page .job-row > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Images */
+.post-page img,
+.post-faq-section img,
+.related-jobs-section img {
+    max-width: 100% !important;
+    height: auto;
+}
+
+/* Long URLs and text */
+.post-page a,
+.post-page p,
+.post-page li,
+.post-faq-section,
+.related-jobs-section {
+    overflow-wrap: anywhere;
+}
+
+/* FAQ responsive */
+.post-faq-section {
+    overflow: hidden;
+}
+
+.post-faq-question {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.post-faq-question-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Related jobs */
+.related-jobs-section,
+.related-jobs-list,
+.related-job-item,
+.related-job-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Mobile specific adjustments */
+@media screen and (max-width: 767px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .post-page {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    /* Post title */
+    .post-page .post-header h1 {
+        font-size: 23px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* Section headings */
+    .post-page .job-section h2 {
+        width: 100%;
+        max-width: 100%;
+        font-size: 19px;
+        line-height: 1.4;
+        padding: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Tables */
+    .post-page .post-intro table,
+    .post-page .job-content table,
+    .post-page .rich-field-content table {
+        font-size: 13px;
+        min-width: 520px;
+    }
+
+    .post-page table th,
+    .post-page table td {
+        padding: 8px !important;
+    }
+
+    /* Important dates, fees and age rows */
+    .post-page .job-row {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .post-page .job-row > div {
+        padding: 10px 7px;
+        font-size: 13px;
+    }
+
+    /* Featured image */
+    .post-page .post-featured-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* FAQ */
+    .post-faq-section {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .post-faq-question {
+        padding: 12px 8px;
+    }
+
+    /* Related jobs */
+    .related-jobs-section {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .related-job-item {
+        padding: 12px;
+    }
+
+    /* Breadcrumb */
+    .post-breadcrumb {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* Very small mobile screens */
+@media screen and (max-width: 380px) {
+
+    .post-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .post-page .post-header h1 {
+        font-size: 20px;
+    }
+
+    .post-page .job-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .post-page .job-row > div {
+        font-size: 12px;
+    }
+
+}
