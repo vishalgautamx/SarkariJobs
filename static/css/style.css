@@ -920,8 +920,16 @@ HEADER
     padding: 15px;
     margin-bottom: 18px;
     line-height: 1.7;
+    
 }
 
+.post-intro h2{
+    font-size: calc(1rem + 0.9vw);
+    color: white;
+    background: #b80000;
+    padding: 4px;
+    border-bottom-left-radius: 6px;
+}
 
 /* SECTIONS */
 
@@ -4500,28 +4508,6 @@ body > * {
     }
 }
 
-/* All Post Headings in Red Strip */
-.post-content h2,
-.post-content h3,
-.post-content h4 {
-    background: #e60000;
-    color: #ffffff;
-    padding: 10px 12px;
-    margin: 20px 0 12px;
-    border-radius: 3px;
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-}
+.post-intro h2{
 
-.post-content h2 {
-    font-size: 20px;
-}
-
-.post-content h3 {
-    font-size: 17px;
-}
-
-.post-content h4 {
-    font-size: 15px;
 }
