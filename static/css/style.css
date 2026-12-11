@@ -4555,39 +4555,11 @@ body > * {
 
 @media (max-width: 576px) {
     .post-content table {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .post-content th,
     .post-content td {
         padding: 6px 4px;
     }
-}
-/* Restore Red Strip for All Post Headings */
-
-.post-content h1,
-.post-content h2,
-.post-content h3,
-.post-content h4 {
-    background: linear-gradient(to right, #b00000, #d00000);
-    color: #ffffff !important;
-    padding: 9px 12px;
-    margin: 20px 0 12px;
-    border-radius: 0;
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    font-weight: 600;
-}
-
-.post-content h2 {
-    font-size: 22px;
-}
-
-.post-content h3 {
-    font-size: 19px;
-}
-
-.post-content h4 {
-    font-size: 17px;
 }
