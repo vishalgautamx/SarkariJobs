@@ -78,7 +78,7 @@ class PostAdmin(admin.ModelAdmin):
                     "slug",
                     "category",
                     "short_description",
-                    "total_vacancies",
+            
                 )
             }
         ),
