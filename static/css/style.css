@@ -928,7 +928,9 @@ HEADER
     color: white;
     background: #b80000;
     padding: 4px;
+    border-radius: 3px;
     border-bottom-left-radius: 6px;
+    border-top-right-radius: 6px;
 }
 
 /* SECTIONS */
