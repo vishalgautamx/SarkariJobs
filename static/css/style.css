@@ -923,7 +923,7 @@ HEADER
     
 }
 
-.post-intro h2{
+.post-intro h1,h2,h3, h4{
     font-size: calc(1rem + 0.9vw);
     color: white;
     background: #b80000;
@@ -939,7 +939,7 @@ HEADER
     margin-bottom: 18px;
 }
 
-.job-section h1,h2,h3,h4 {
+.job-section h2 {
     margin: 0;
     padding: 12px 15px;
     background: #d71920;
