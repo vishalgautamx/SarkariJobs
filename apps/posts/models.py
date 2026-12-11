@@ -43,3 +43,112 @@ class Post(models.Model):
     config_name="extends",
     blank=True
 )
+
+    # ==========================================================
+    # Automation
+    # ==========================================================
+
+    source_name = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    source_url = models.URLField(
+        blank=True
+    )
+
+    is_automated = models.BooleanField(
+        default=False
+    )
+
+    is_published = models.BooleanField(
+        default=True
+    )
+
+    last_checked = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    # ==========================================================
+    # System Dates
+    # ==========================================================
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    # ==========================================================
+    # String Representation
+    # ==========================================================
+
+    def __str__(self):
+        return self.title
+
+
+class DiscoverItem(models.Model):
+
+    title = models.CharField(
+        max_length=100
+    )
+
+    link = models.URLField(
+        blank=True
+    )
+
+    is_active = models.BooleanField(
+        default=True
+    )
+
+    order = models.PositiveIntegerField(
+        default=0
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = [
+            "order",
+            "-created_at"
+        ]
+
+        verbose_name = "Discover Item"
+
+        verbose_name_plural = "Discover Items"
+class PostFAQ(models.Model):
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="faqs"
+    )
+
+    question = models.CharField(max_length=500)
+
+    answer = CKEditor5Field(
+        "Answer",
+        config_name="extends",
+        blank=True
+    )
+
+    order = models.PositiveIntegerField(default=0)
+
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "-created_at"]
+        verbose_name = "Post FAQ"
+        verbose_name_plural = "Post FAQs"
+
+    def __str__(self):
+        return f"{self.post.title} - {self.question}"
