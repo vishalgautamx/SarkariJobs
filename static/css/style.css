@@ -4500,3 +4500,28 @@ body > * {
     }
 }
 
+/* All Post Headings in Red Strip */
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+    background: #e60000;
+    color: #ffffff;
+    padding: 10px 12px;
+    margin: 20px 0 12px;
+    border-radius: 3px;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.post-content h2 {
+    font-size: 20px;
+}
+
+.post-content h3 {
+    font-size: 17px;
+}
+
+.post-content h4 {
+    font-size: 15px;
+}
