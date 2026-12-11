@@ -787,7 +787,43 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
 
 </section>
+<script>
+    ClassicEditor.create(document.querySelector('#id_content'), {
+    toolbar: [
+        'heading',
+        '|',
+        'bold',
+        'italic',
+        'link',
+        'bulletedList',
+        'numberedList',
+        '|',
+        'insertTable',
+        'undo',
+        'redo'
+    ],
+
+    htmlSupport: {
+        allow: [
+            {
+                name: 'table',
+                classes: ['table', 'table-bordered'],
+            },
+            {
+                name: /^(thead|tbody|tr|th|td)$/,
+                attributes: true,
+                classes: true
+            },
+            {
+                name: /^(h2|h3|h4|p|ul|ol|li)$/,
+                classes: true
+            }
+        ]
+    }
+});
+</script>
 
 {% endif %}
+
 
 {% endblock %}
