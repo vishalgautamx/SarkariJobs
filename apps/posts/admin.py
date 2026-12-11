@@ -78,6 +78,7 @@ class PostAdmin(admin.ModelAdmin):
                     "slug",
                     "category",
                     "short_description",
+                    "content"
             
                 )
             }

@@ -43,6 +43,12 @@ class Post(models.Model):
     config_name="extends",
     blank=True
 )
+    content = CKEditor5Field(
+    "Post Content",
+    config_name="extends",
+    blank=False,
+    null=False
+)
 
     # ==========================================================
     # Automation
