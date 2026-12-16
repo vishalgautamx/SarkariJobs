@@ -9,4 +9,4 @@ Allow: /latest-jobs/
 Disallow: /admin/
 Disallow: /search/
 
-Sitemap: https://sarkarijobs-gxul.onrender.com/sitemap.xml
+Sitemap: https://sarkarijobs.site/sitemap.xml
