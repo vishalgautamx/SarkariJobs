@@ -26,6 +26,7 @@ SECRET_KEY = 'django-insecure-4c%-lzq%f+m(8k7=z$duamroles&t#o$*1z4^i7n#0ie^yf-o3
 DEBUG = True
 
 ALLOWED_HOSTS = [
+    'sarkarijobs.site'
     'sarkarijobs-gxul.onrender.com',
     'localhost',
     '127.0.0.1',
