@@ -100,7 +100,7 @@
 }
 .site-title h1 {
     margin: 0;
-
+margin-left: 20px;
     font-size: 42px;
     font-weight: 500;
     letter-spacing: 2px;
@@ -139,7 +139,7 @@
     color: #ffecec;
 
     margin: 5px 0 0;
-
+margin-left: 20px;
     font-size: 14px;
 
     font-weight: 500;
@@ -150,6 +150,7 @@
 }
 .logo {
     perspective: 800px;
+    margin-right:315px
 }
 
 .logo img {

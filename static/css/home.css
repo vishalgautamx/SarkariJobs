@@ -55,7 +55,7 @@
 /* TOOLS */
 
 .tools-section {
-  max-width: 75%;
+  max-width: 85%;
   margin: 0 auto 0px;
   padding: 0 0px;
 }
@@ -63,8 +63,10 @@
 .tools-section h2 {
   text-align: center;
   font-size: 16px;
-  color: #273ca5;
+  color: #ffffff;
   margin: 8px 0 15px;
+  width: 22%;
+    margin-left: 39%;
 }
 
 .quick-grid {
@@ -85,6 +87,8 @@
   font-size: 12px;
   font-weight: 575;
   line-height: 1.2;
+  border-bottom-left-radius: 14px;
+  border-top-right-radius: 14px;
   border-radius: 2px;
   transition: 0.4s ease;
 }
@@ -182,13 +186,13 @@
 ================================ */
 
 .home-sections {
-  max-width: 75%;
+  max-width: 85%;
   margin: 25px auto 50px;
   padding: 0 0px;
 
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
+  gap: 30px;
 
   align-items: stretch;
 }
@@ -318,7 +322,7 @@
   color: #1117a5;
 
   text-decoration: underline;
-font-size: 15px;
+  font-size: 15px;
   text-decoration-thickness: 1px;
 
   transition:
@@ -2859,7 +2863,7 @@ font-size: 15px;
       padding: 8px 8px 8px 25px !important;
 
       font-size: 12px;
-margin-left: -25px;
+      margin-left: -25px;
       line-height: 1.35;
     }
 
