@@ -24,7 +24,6 @@
       <meta name="robots" content="index, follow">
       <meta name="author" content="SarkariJobs">
 
-      <!-- ================= CANONICAL ================= -->
   <!-- ================= CANONICAL ================= -->
 <link rel="canonical" href="https://sarkarijobs.site{{ request.path }}">
 
@@ -46,7 +45,7 @@
       <meta property="og:url" content="https://sarkarijobs.site{{ request.path }}">
 
       <meta property="og:image"
-            content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/sarkarijobs-logo.png' %}">
+ content="https://sarkarijobs.site{% static 'images/sarkarijobs-logo.png' %}">
 
       <meta property="og:image:alt" content="SarkariJobs Government Jobs Portal">
 
@@ -64,7 +63,7 @@
           {% endblock %}">
 
       <meta name="twitter:image"
-            content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/sarkarijobs-logo.png' %}">
+ content="https://sarkarijobs.site{% static 'images/sarkarijobs-logo.png' %}">
 
       <!-- ================= WEBSITE SCHEMA ================= -->
 
@@ -94,7 +93,7 @@
     "name": "Sarkari Jobs",
     "alternateName": "SarkariJobs",
     "url": "https://sarkarijobs.site/",
-    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'images/sarkari_jobs.png' %}"
+    "logo": "https://sarkarijobs.site{% static 'images/sarkari_jobs.png' %}"
 }
 </script>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2525614373391114"
