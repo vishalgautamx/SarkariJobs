@@ -24,8 +24,8 @@
       <meta name="robots" content="index, follow">
       <meta name="author" content="SarkariJobs">
 
-  <!-- ================= CANONICAL ================= -->
-<link rel="canonical" href="https://sarkarijobs.site{{ request.path }}">
+<!-- ================= CANONICAL ================= -->
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
       <!-- ================= OPEN GRAPH ================= -->
 
@@ -42,7 +42,7 @@
 
       <meta property="og:type" content="website">
 
-      <meta property="og:url" content="https://sarkarijobs.site{{ request.path }}">
+      <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
       <meta property="og:image"
  content="https://sarkarijobs.site{% static 'images/sarkarijobs-logo.png' %}">
@@ -63,7 +63,7 @@
           {% endblock %}">
 
       <meta name="twitter:image"
- content="https://sarkarijobs.site{% static 'images/sarkarijobs-logo.png' %}">
+ content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/sarkarijobs-logo.png' %}">
 
       <!-- ================= WEBSITE SCHEMA ================= -->
 
@@ -74,11 +74,11 @@
     "@type": "WebSite",
     "name": "Sarkari Jobs",
     "alternateName": "SarkariJobs",
-    "url": "https://sarkarijobs.site/",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/",
     "description": "Latest government jobs, Sarkari Naukri, results, admit cards, answer keys and recruitment updates.",
     "potentialAction": {
         "@type": "SearchAction",
-       "target": "https://sarkarijobs.site/search/?q={search_term_string}",
+       "target": "{{ request.scheme }}://{{ request.get_host }}/search/?q={search_term_string}",
         "query-input": "required name=search_term_string"
     }
 }
@@ -92,6 +92,7 @@
     "@type": "Organization",
     "name": "Sarkari Jobs",
     "alternateName": "SarkariJobs",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/",
     "url": "https://sarkarijobs.site/",
     "logo": "https://sarkarijobs.site{% static 'images/sarkari_jobs.png' %}"
 }
